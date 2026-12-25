@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Achei pra Você</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Vitrine de afiliado com indicações de produtos para o verão e a volta às aulas. Quem visita vê a foto e a descrição e toca no botão para comprar no Mercado Livre.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout: barra com nome e menu, abertura, produto em duas colunas, seções em coluna de leitura */
+:root{--bg:#f7f8fa;--card:#fff;--fg:#172033;--muted:#566075;--accent:#1f4fd1;--on:#fff;--line:#e1e5ec;color-scheme:light}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{display:flex;flex-wrap:wrap;gap:6px 24px;padding-block:18px;border-bottom:1px solid var(--line);font-size:.92rem}
+nav a{color:var(--muted);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--accent)}
+header{padding-block:40px 28px}
+h1,h2{line-height:1.2;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,6vw,2.6rem)}h2{font-size:1.3rem}
+header p{color:var(--muted);margin:10px 0 0;max-width:55ch}
+.grid article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+article img{width:100%;height:100%;max-height:420px;object-fit:contain;background:#fff;padding:16px;box-sizing:border-box}
+.body{padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.tag{color:var(--accent);font-weight:600;font-size:.85rem}
+ul{margin:0;padding-left:18px;color:var(--muted)}
+.body p{margin:0;color:var(--muted)}
+a.buy{background:var(--accent);color:var(--on);text-align:center;font-weight:600;text-decoration:none;padding:14px;border-radius:8px}
+a.buy:hover{filter:brightness(1.12)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{margin-top:44px;scroll-margin-top:16px}
+section>h2{margin-bottom:12px}
+ol{margin:0;padding-left:22px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:8px}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0;color:var(--muted)}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+*{box-sizing:border-box}body{margin:0}img{max-width:100%}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Seções"><a href="#produto">Produto</a><a href="#comprar">Como comprar</a><a href="#duvidas">Dúvidas</a><a href="#sobre">Sobre</a></nav>
+<header>
+<h1>Achei pra Você</h1>
+<p>Indicações para o calor e a volta às aulas, com compra direto no Mercado Livre.</p>
+</header>
+<div class="grid" id="produto">
+<!-- Para adicionar um produto, copie um bloco <article> inteiro e troque foto, textos e link -->
+<article>
+<img src="estojo.jpg" alt="Estojo box verde-água com alça, mostrando o interior com lápis e as outras cores">
+<div class="body">
+<span class="tag">Volta às aulas</span>
+<h2>Estojo box organizador Decore Fácil, 100 pens</h2>
+<ul>
+<li>6 compartimentos</li>
+<li>24 elásticos para lápis e canetas</li>
+<li>Várias cores para escolher no anúncio</li>
+</ul>
+<p>Uma opção para quem quer levar lápis, canetas e miudezas separados e organizados na mochila.</p>
+<a class="buy" href="https://meli.la/2K2wA9C" target="_blank" rel="sponsored noopener">Ver no Mercado Livre</a>
+</div>
+</article>
+</div>
+<section id="comprar">
+<h2>Como comprar</h2>
+<ol>
+<li>Toque em "Ver no Mercado Livre".</li>
+<li>Escolha a cor e a quantidade no anúncio.</li>
+<li>Confira preço, prazo de entrega e condições de devolução.</li>
+<li>Finalize a compra na sua conta do Mercado Livre.</li>
+</ol>
+</section>
+<section id="duvidas">
+<h2>Dúvidas frequentes</h2>
+<details><summary>Vocês vendem e entregam o produto?</summary><p>Não. Este site só faz a indicação. A venda e a entrega acontecem pelo Mercado Livre e pelo vendedor do anúncio.</p></details>
+<details><summary>Pago mais caro comprando pelo link?</summary><p>O link de afiliado não acrescenta taxa à compra. Vale o preço mostrado no anúncio.</p></details>
+<details><summary>E se eu precisar trocar ou devolver?</summary><p>Faça o pedido na área de compras da sua conta do Mercado Livre, conforme as condições do anúncio.</p></details>
+</section>
+<section id="sobre">
+<h2>Sobre a loja</h2>
+<p>O Achei pra Você reúne indicações úteis para o calor e a volta às aulas. Começamos pelo estojo organizador.</p>
+</section>
+<section id="privacidade">
+<h2>Privacidade</h2>
+<p>Este site não tem cadastro nem formulário e não pede seus dados. Ele carrega fontes do Google Fonts, e a empresa de hospedagem pode registrar dados de acesso. Ao abrir o link do produto, valem as políticas do Mercado Livre.</p>
+</section>
+<footer>Este site contém links de afiliado. Posso receber uma comissão pelas compras feitas por eles. Preço, estoque e entrega são os informados no Mercado Livre no momento da compra.</footer>
+</main>
+</body>
+</html>
