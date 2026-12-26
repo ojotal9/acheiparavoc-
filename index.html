@@ -45,6 +45,11 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 .social{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
 .social a{color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:8px 18px;text-decoration:none;font-weight:600}
 h2.cat{margin-bottom:12px;scroll-margin-top:16px}
+.busca{margin-bottom:28px}
+.busca label{display:block;font-weight:600;margin-bottom:6px}
+.busca input{box-sizing:border-box;width:100%;font:inherit;padding:12px 14px;border:2px solid var(--accent);border-radius:8px;background:var(--card);color:var(--fg)}
+.busca p{margin:6px 0 0;color:var(--muted)}
+article[hidden],section[hidden],.grid[hidden],h2[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -55,6 +60,11 @@ h2.cat{margin-bottom:12px;scroll-margin-top:16px}
 <p>Indicações para a volta às aulas, o verão e a casa, com compra direto no Mercado Livre.</p>
 <p class="social"><a href="https://www.instagram.com/acheipravoce0fertas/reels/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@acheipravo0ce0" target="_blank" rel="noopener">TikTok</a></p>
 </header>
+<div class="busca">
+<label for="q">Pesquisar produto</label>
+<input id="q" type="search" placeholder="Ex.: mochila, panelas, lençol" autocomplete="off">
+<p id="res" role="status"></p>
+</div>
 <h2 class="cat" id="produto">Volta às aulas</h2>
 <div class="grid">
 <!-- Para adicionar um produto, copie um bloco <article> inteiro e troque foto, textos e link -->
@@ -252,6 +262,28 @@ e cole antes do </div> desta seção.
 <p class="social"><a href="https://www.instagram.com/acheipravoce0fertas/reels/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@acheipravo0ce0" target="_blank" rel="noopener">TikTok</a></p>
 </section>
 <footer>Este site contém links de afiliado. Posso receber uma comissão pelas compras feitas por eles. Preço, estoque e entrega são os informados no Mercado Livre no momento da compra.</footer>
+<script>
+(function(){
+  var campo=document.getElementById('q'),res=document.getElementById('res');
+  function limpa(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+  var titulo=document.getElementById('produto');
+  var grupos=[[titulo,titulo.nextElementSibling],[document.getElementById('verao')],[document.getElementById('casa')]];
+  campo.addEventListener('input',function(){
+    var termos=limpa(campo.value).split(/\s+/).filter(Boolean),total=0;
+    grupos.forEach(function(g){
+      var n=0;
+      g[g.length-1].querySelectorAll('article').forEach(function(a){
+        var texto=limpa(a.querySelector('h2').textContent+' '+a.querySelector('img').alt);
+        var ok=termos.every(function(t){return texto.indexOf(t)>-1;});
+        a.hidden=!ok; if(ok)n++;
+      });
+      total+=n;
+      g.forEach(function(el){el.hidden=termos.length>0&&n===0;});
+    });
+    res.textContent=!termos.length?'':total===0?'Nenhum produto encontrado.':total+(total===1?' produto encontrado':' produtos encontrados');
+  });
+})();
+</script>
 </main>
 </body>
 </html>
